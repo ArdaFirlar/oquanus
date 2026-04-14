@@ -1473,16 +1473,6 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
 
   .hamburger { display: flex; }
 
-  /* Hero: video gizle, CSS animasyonu devreye gir */
-  .hero__video { display: none; }
-  .hero__bg {
-    background:
-      linear-gradient(135deg, #03045e 0%, #0077b6 40%, #023e8a 70%, #03045e 100%);
-    background-size: 300% 300%;
-    animation: mobileOceanBg 9s ease infinite;
-  }
-  .hero__video-overlay { display: none; }
-
   /* Hero içerik hizalama */
   .hero { padding: 100px 0 48px; }
   .hero__content { max-width: 100%; }
