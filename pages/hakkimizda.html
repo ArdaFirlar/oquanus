@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Oquanus hakkında – 20 yıllık aquascape deneyimi, misyonumuz, vizyonumuz ve ekibimiz. Türkiye'nin aquascape topluluğuna adanmış bir marka." />
+  <title>Hakkımızda | Oquanus – 20 Yıllık Oquanus Uzmanlığı</title>
+  <link rel="canonical" href="https://www.oquanus.com/hakkimizda" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" type="image/png" href="../References/OquanusLogo_v003.png" />
+  <link rel="apple-touch-icon" href="../References/OquanusLogo_v003.png" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--color-ocean-deep), var(--color-ocean)); padding: 80px 0 60px; text-align: center; }
+    .page-hero h1 { font-size: clamp(1.8rem,4vw,2.8rem); margin: 12px 0 8px; }
+    .page-hero p  { color: var(--color-muted); }
+    .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.82rem; color: var(--color-muted); margin-bottom: 8px; }
+    .breadcrumb a { color: var(--color-accent); }
+
+    /* About sections */
+    .about-intro { padding: 80px 0; }
+    .about-intro__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual {
+      height: 440px;
+      background: linear-gradient(135deg, var(--color-ocean-deep) 0%, var(--color-teal) 50%, var(--color-green-dark) 100%);
+      border-radius: var(--radius-xl);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      color: rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 70%, rgba(82,183,136,0.3) 0%, transparent 60%);
+    }
+    .about-intro__content p { color: var(--color-muted); margin-bottom: 16px; line-height: 1.8; }
+
+    /* Mission Vision */
+    .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+    .mv-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+    .mv-card__icon { font-size: 2rem; margin-bottom: 16px; color: var(--color-accent); }
+    .mv-card h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .mv-card p { color: var(--color-muted); font-size: 0.92rem; line-height: 1.7; }
+
+    /* Values */
+    .values { background: var(--color-surface-2); padding: 80px 0; }
+    .values__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .value-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .value-card:hover { transform: translateY(-6px); border-color: rgba(72,202,228,0.4); }
+    .value-card__icon {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--color-teal), var(--color-ocean));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      margin: 0 auto 20px;
+    }
+    .value-card h3 { font-size: 1rem; margin-bottom: 8px; }
+    .value-card p { font-size: 0.82rem; color: var(--color-muted); line-height: 1.6; }
+
+    /* Timeline */
+    .timeline { padding: 80px 0; }
+    .timeline__list { position: relative; max-width: 800px; margin: 0 auto; padding-left: 40px; }
+    .timeline__list::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--color-teal), transparent);
+    }
+    .timeline__item { position: relative; padding: 24px 0 24px 32px; }
+    .timeline__item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 32px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      box-shadow: 0 0 12px var(--color-accent-glow);
+    }
+    .timeline__year {
+      font-family: var(--font-head);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 4px;
+    }
+    .timeline__item h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .timeline__item p { font-size: 0.88rem; color: var(--color-muted); line-height: 1.6; }
+
+    /* Stats */
+    .about-stats {
+      background: linear-gradient(135deg, var(--color-ocean-deep), var(--color-ocean));
+      padding: 80px 0;
+    }
+    .about-stats__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+    .about-stat__number {
+      font-family: var(--font-head);
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--color-teal-light);
+      display: block;
+      line-height: 1;
+    }
+    .about-stat__label { font-size: 0.88rem; color: rgba(255,255,255,0.6); margin-top: 8px; }
+
+    @media (max-width: 1024px) {
+      .about-intro__grid { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      .values__grid { grid-template-columns: 1fr 1fr; }
+      .about-stats__grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .mv-grid { grid-template-columns: 1fr; }
+      .values__grid { grid-template-columns: 1fr; }
+      .about-stats__grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="../index.html" class="logo">
+        <img src="../References/OquanusLogo_v003.png" alt="Oquanus" class="logo__img" />
+        <div class="logo__text">
+          <span class="logo__name">OQUANUS</span>
+          <span class="logo__tagline">Aquatics</span>
+        </div>
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav__list">
+          <li><a href="../index.html" class="nav__link">Anasayfa</a></li>
+          <li><a href="urunler.html" class="nav__link">Ürünler</a></li>
+          <li><a href="hakkimizda.html" class="nav__link active">Hakkımızda</a></li>
+          <li><a href="blog.html" class="nav__link">Blog</a></li>
+          <li><a href="iletisim.html" class="nav__link">İletişim</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <a href="#" class="icon-btn cart-btn"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb"><a href="../index.html">Anasayfa</a><i class="fas fa-chevron-right"></i><span>Hakkımızda</span></nav>
+      <h1>Hakkımızda</h1>
+      <p>20 yıllık tutku, bilgi ve deneyimle Oquanus dünyasında</p>
+    </div>
+  </section>
+
+  <!-- About Intro -->
+  <section class="about-intro">
+    <div class="container about-intro__grid">
+      <div class="about-visual"><i class="fas fa-water"></i></div>
+      <div class="about-intro__content reveal">
+        <span class="section__eyebrow">Bizim Hikayemiz</span>
+        <h2 class="section__title">Su Altı Dünyasına<br/>Adanmış Bir Marka</h2>
+        <p>Oquanus, 20 yılı aşkın aquascape deneyimini dünya genelindeki teknik veriler ve uzman bilgisiyle harmanlayarak Türkiye'nin aquascape topluluğuna hizmet etmek amacıyla kurulmuştur.</p>
+        <p>Her ürünümüz, gerçek akvaryum meraklıları tarafından test edilmiş, sahnede denenmiş ve titizlikle seçilmiştir. Sadece ürün satmıyor; bir yaşam biçimi, bir sanat formu ve bir tutku sunuyoruz.</p>
+        <p>Bugün Oquanus markası altında geliştirdiğimiz LED aydınlatma sistemlerinden başlayarak nadir su bitkilerine, özel üretim ekipmanlardan aquascape kimyasallarına kadar geniş bir yelpazede 200'den fazla ürünle hizmetinizdeyiz.</p>
+
+        <div class="mv-grid">
+          <div class="mv-card">
+            <div class="mv-card__icon"><i class="fas fa-bullseye"></i></div>
+            <h3>Misyonumuz</h3>
+            <p>Her aquascape tutkununun hayalindeki sualtı bahçesini, erişilebilir kaliteli ürünler ve uzman rehberlikle gerçeğe dönüştürmek.</p>
+          </div>
+          <div class="mv-card">
+            <div class="mv-card__icon"><i class="fas fa-eye"></i></div>
+            <h3>Vizyonumuz</h3>
+            <p>Türkiye'nin en güvenilir aquascape markası olmak ve dünya aquascape sahnesinde Türk toplumunu temsil etmek.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__eyebrow">Değerlerimiz</span>
+        <h2 class="section__title">Neye İnanıyoruz?</h2>
+      </div>
+      <div class="values__grid">
+        <div class="value-card reveal" data-delay="0">
+          <div class="value-card__icon"><i class="fas fa-medal"></i></div>
+          <h3>Kalite Önce</h3>
+          <p>Her ürün, gönderilmeden önce gerçek akvaryumlarda test edilir. Kaliteden hiçbir zaman ödün vermiyoruz.</p>
+        </div>
+        <div class="value-card reveal" data-delay="100">
+          <div class="value-card__icon"><i class="fas fa-heart"></i></div>
+          <h3>Tutkuyla Seçilmiş</h3>
+          <p>Ürün kataloğumuzdaki her ürün, Oquanus ekibinin akvaryum tutkusundan doğmuştur.</p>
+        </div>
+        <div class="value-card reveal" data-delay="200">
+          <div class="value-card__icon"><i class="fas fa-users"></i></div>
+          <h3>Topluluk Odaklı</h3>
+          <p>Türkiye aquascape topluluğunu büyütmek ve paylaşmak için çalışıyoruz.</p>
+        </div>
+        <div class="value-card reveal" data-delay="300">
+          <div class="value-card__icon"><i class="fas fa-leaf"></i></div>
+          <h3>Doğaya Saygılı</h3>
+          <p>Çevre dostu paketleme, sürdürülebilir kaynaklı bitkiler ve doğa koruma bilinci.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline section">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__eyebrow">Tarihçemiz</span>
+        <h2 class="section__title">Yolculuğumuz</h2>
+      </div>
+      <div class="timeline__list">
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2004</div>
+          <h3>Başlangıç – Bir Tutkunun Doğuşu</h3>
+          <p>Kurucu ekip, aquascape hobisine profesyonel bir yaklaşım getirme vizyonuyla çalışmaya başladı.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2010</div>
+          <h3>İlk Ürünler – Pleksi Aksesuarlar</h3>
+          <p>Oquanus markalı ilk ürünler – yavruluk sistemleri ve pleksi aksesuarlar – piyasaya sürüldü.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2017</div>
+          <h3>LED Aydınlatma Serisi</h3>
+          <p>SR serisi ile başlayan LED aydınlatma ürün gamımız, aquascape camiasında büyük ilgi gördü.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2021</div>
+          <h3>E-Ticaret & Dijital Büyüme</h3>
+          <p>Online mağazamız açıldı. Türkiye'nin dört bir yanından müşterilerimize hizmet vermeye başladık.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2024</div>
+          <h3>EvO DIY Serisi & Dünya Standardı</h3>
+          <p>EvO DIY-500 ile aquascape aydınlatmasında çığır açan bir ürün serisi geliştirdik.</p>
+        </div>
+        <div class="timeline__item reveal">
+          <div class="timeline__year">2025</div>
+          <h3>Bugün – 200+ Ürün, 10.000+ Mutlu Müşteri</h3>
+          <p>Türkiye'nin önde gelen aquascape markası olarak büyümeye devam ediyoruz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="about-stats">
+    <div class="container about-stats__grid">
+      <div class="reveal">
+        <span class="about-stat__number" data-target="20">0</span>
+        <div class="about-stat__label">Yıllık Deneyim</div>
+      </div>
+      <div class="reveal" data-delay="100">
+        <span class="about-stat__number" data-target="200">0</span>
+        <div class="about-stat__label">Ürün Çeşidi</div>
+      </div>
+      <div class="reveal" data-delay="200">
+        <span class="about-stat__number" data-target="10000">0</span>
+        <div class="about-stat__label">Mutlu Müşteri</div>
+      </div>
+      <div class="reveal" data-delay="300">
+        <span class="about-stat__number" data-target="4">0</span>
+        <div class="about-stat__label">Kargo Günü Ortalaması</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; 2025 Oquanus. Tüm hakları saklıdır.</p>
+        <div class="footer__bottom-links">
+          <a href="urunler.html">Ürünler</a>
+          <a href="iletisim.html">İletişim</a>
+          <a href="iade-politikasi.html">İade Politikası</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top"><i class="fas fa-chevron-up"></i></button>
+  <script src="../js/main.js"></script>
+</body>
+</html>
