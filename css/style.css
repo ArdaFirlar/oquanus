@@ -48,6 +48,7 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
 }
 
 body {
@@ -1415,6 +1416,13 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
 }
 .cookie-notice a { color: var(--color-accent); }
 
+/* ── Mobil Ocean Animasyonu (video çalışmadığında fallback) ──── */
+@keyframes mobileOceanBg {
+  0%   { background-position: 0% 0%; }
+  50%  { background-position: 100% 60%; }
+  100% { background-position: 0% 0%; }
+}
+
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 1024px) {
   .categories__grid { grid-template-columns: repeat(2, 1fr); }
@@ -1428,6 +1436,9 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
 @media (max-width: 768px) {
   .section { padding: 64px 0; }
 
+  /* Header mobilde nav'ın üzerinde kalır (hamburger tıklanabilir) */
+  .header { z-index: 9001; }
+
   /* Mobile Nav */
   .nav {
     position: fixed;
@@ -1435,10 +1446,12 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
     left: 0;
     right: 0;
     bottom: 0;
-    background: var(--color-surface-2);
+    background: rgba(10, 22, 40, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     transform: translateX(-100%);
     transition: transform var(--transition);
-    z-index: 200;
+    z-index: 9000;
     padding: 100px 24px 40px;
     overflow-y: auto;
   }
@@ -1460,8 +1473,26 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
 
   .hamburger { display: flex; }
 
+  /* Hero: video gizle, CSS animasyonu devreye gir */
+  .hero__video { display: none; }
+  .hero__bg {
+    background:
+      linear-gradient(135deg, #03045e 0%, #0077b6 40%, #023e8a 70%, #03045e 100%);
+    background-size: 300% 300%;
+    animation: mobileOceanBg 9s ease infinite;
+  }
+  .hero__video-overlay { display: none; }
+
+  /* Hero içerik hizalama */
+  .hero { padding: 100px 0 48px; }
+  .hero__content { max-width: 100%; }
   .hero__stats { gap: 24px; }
   .hero__cta { flex-direction: column; align-items: flex-start; }
+
+  /* Logo mobilde küçült */
+  .logo__img { height: 42px; }
+  .logo__name { font-size: 1.05rem; letter-spacing: 2px; }
+  .logo__tagline { font-size: 0.58rem; }
 
   .categories__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .products__grid { grid-template-columns: 1fr 1fr; }
@@ -1485,6 +1516,10 @@ h3 { font-size: clamp(1.1rem, 2.5vw, 1.4rem); }
   .trust-strip__grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
   .cookie-notice { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+
+  /* Küçük ekranda logo sadece ikon göster */
+  .logo__name { font-size: 0.95rem; letter-spacing: 1px; }
+  .logo__tagline { display: none; }
 }
 
 /* ── Page Transitions ────────────────────────────────────────── */
