@@ -89,6 +89,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 16);
   }
 
+  // ── Hero Video Autoplay (Mobil Fix) ────────────────────────
+  const heroVideo = document.querySelector('.hero__video');
+  if (heroVideo) {
+    const tryPlay = () => heroVideo.play().catch(() => {});
+    tryPlay();
+    // Bazı mobil tarayıcılar ilk dokunuşa kadar bekler
+    document.addEventListener('touchstart', tryPlay, { once: true });
+    document.addEventListener('click', tryPlay, { once: true });
+  }
+
   // ── Hero Particles ──────────────────────────────────────────
   const particlesContainer = document.getElementById('particles');
   if (particlesContainer) {
